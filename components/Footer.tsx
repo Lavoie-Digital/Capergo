@@ -110,6 +110,12 @@ export function Footer() {
                 Ordre des ergothérapeutes du Québec
               </a>
             </li>
+            <li>
+              Création de{" "}
+              <a href="https://lavoiedigital.ca" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">
+                Lavoie Digital
+              </a>
+            </li>
           </ul>
         </div>
       </div>
