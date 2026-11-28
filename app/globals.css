@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Charte Capergo
+ * - Vert principal #7FA836 (décoratif, surfaces, icônes)
+ * - Gris principal #4D4D4D (texte)
+ * - Vert foncé #5B7C1E : dérivé pour texte vert et boutons (contraste AA avec le blanc, 4.8:1)
+ */
+@theme {
+  --color-brand-50: #f4f8ec;
+  --color-brand-100: #e6efd3;
+  --color-brand-200: #cfe0aa;
+  --color-brand-300: #b2cd78;
+  --color-brand-400: #97b951;
+  --color-brand-500: #7fa836;
+  --color-brand-600: #6a8f2a;
+  --color-brand-700: #5b7c1e;
+  --color-brand-800: #475f1b;
+  --color-brand-900: #2f3f12;
+  --color-brand-950: #1b250a;
+
+  --color-ink: #4d4d4d;
+  --color-ink-strong: #2e2e2e;
+  --color-ink-soft: #666666;
+  --color-paper: #fcfdf9;
+  --color-mist: #f3f5ef;
+  --color-line: #e3e7dc;
+
+  --font-display: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-livvic), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Échelle z-index : header 40, menu mobile 50, lien d'évitement 60 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Interlettrage recommandé par la charte : 30 (0.03em) */
+    letter-spacing: 0.03em;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-strong);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-ink-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Éléments animés par GSAP : visibles par défaut (sans JS / mouvement réduit) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
